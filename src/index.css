@@ -1,0 +1,1213 @@
+/* 실제 고객센터 에이전트 시스템 UI 스타일 */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #f5f7fa;
+  color: #2c3e50;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== 헤더 ===== */
+.prod-header {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.prod-header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.company-logo {
+  font-size: 2.5rem;
+}
+
+.system-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.system-name {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.system-subtitle {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+}
+
+.prod-header-right {
+  display: flex;
+  align-items: center;
+}
+
+.demo-badge {
+  background: rgba(255, 193, 7, 0.9);
+  color: #2c3e50;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* ===== 레이아웃 ===== */
+.prod-layout {
+  display: flex;
+  flex: 1;
+  height: calc(100vh - 70px);
+}
+
+/* ===== 사이드바 ===== */
+.sidebar {
+  width: 320px;
+  background: white;
+  border-right: 1px solid #e1e8ed;
+  overflow-y: auto;
+  padding: 1.5rem;
+}
+
+.sidebar-section {
+  margin-bottom: 2rem;
+}
+
+.sidebar-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #2c3e50;
+}
+
+.sidebar-title-toggle {
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.2s;
+}
+
+.sidebar-title-toggle:hover {
+  color: #3498db;
+}
+
+/* 티켓 카드 */
+.ticket-card {
+  background: #f8f9fa;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  padding: 1rem;
+  transition: all 0.3s;
+}
+
+.ticket-card.ticket-processing {
+  border-color: #95a5a6;
+  opacity: 0.8;
+}
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.ticket-id {
+  font-weight: 700;
+  color: #2c3e50;
+  font-size: 1rem;
+}
+
+.ticket-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.ticket-badge-new {
+  background: #e74c3c;
+  color: white;
+}
+
+.ticket-badge-assigned {
+  background: #f39c12;
+  color: white;
+}
+
+.ticket-badge-processing {
+  background: #3498db;
+  color: white;
+}
+
+.ticket-badge-completed {
+  background: #27ae60;
+  color: white;
+}
+
+.ticket-subject {
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 0.75rem;
+  font-size: 1.05rem;
+}
+
+.ticket-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  color: #7f8c8d;
+}
+
+/* 하네스 설정 상태 */
+.harness-status {
+  background: #fff5f5;
+  border: 1px solid #e74c3c;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.harness-status-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(231, 76, 60, 0.1);
+}
+
+.harness-status-item:last-child {
+  border-bottom: none;
+}
+
+.status-off {
+  color: #e74c3c;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* 정책 박스 */
+.policy-box {
+  background: #f8f9fa;
+  border: 1px solid #e1e8ed;
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.policy-list-compact {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.policy-list-compact li {
+  padding: 0.5rem 0;
+  font-size: 0.9rem;
+  color: #555;
+  border-bottom: 1px solid #e1e8ed;
+}
+
+.policy-list-compact li:last-child {
+  border-bottom: none;
+}
+
+.policy-list-compact li:before {
+  content: '• ';
+  color: #3498db;
+  font-weight: bold;
+}
+
+/* ===== 메인 콘텐츠 ===== */
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem;
+  background: #f5f7fa;
+}
+
+.content-section {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.section-header h2 {
+  font-size: 1.4rem;
+  color: #2c3e50;
+  margin: 0;
+}
+
+.section-title {
+  font-size: 1.3rem;
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn-assign {
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+.btn-assign:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(52, 152, 219, 0.4);
+}
+
+.btn-reset {
+  background: #95a5a6;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-reset:hover {
+  background: #7f8c8d;
+}
+
+/* 문의 상세 */
+.inquiry-detail {
+  background: #f8f9fa;
+  border: 1px solid #e1e8ed;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.inquiry-subject-main {
+  font-size: 1.2rem;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.inquiry-content-main {
+  white-space: pre-wrap;
+  font-family: 'Courier New', monospace;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #34495e;
+  margin: 0;
+}
+
+/* 처리 과정 */
+.processing-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.process-step {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border: 2px solid #e1e8ed;
+  border-radius: 8px;
+  transition: all 0.3s;
+}
+
+.process-step.active {
+  background: #e3f2fd;
+  border-color: #3498db;
+  animation: pulse 1.5s infinite;
+}
+
+.process-step.passed {
+  background: #e8f5e9;
+  border-color: #27ae60;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.4);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 0 0 10px rgba(52, 152, 219, 0);
+  }
+}
+
+.step-indicator {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e1e8ed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #7f8c8d;
+  flex-shrink: 0;
+}
+
+.process-step.active .step-indicator {
+  background: #3498db;
+  color: white;
+}
+
+.process-step.passed .step-indicator {
+  background: #27ae60;
+  color: white;
+}
+
+.step-label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.process-step.active .step-label {
+  color: #3498db;
+}
+
+/* 답변 컨테이너 */
+.response-container {
+  background: #f8f9fa;
+  border: 1px solid #e1e8ed;
+  border-radius: 8px;
+  padding: 1.5rem;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.response-text {
+  white-space: pre-wrap;
+  font-family: 'Courier New', monospace;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #2c3e50;
+  margin: 0;
+}
+
+/* 이메일 로그 */
+.email-log {
+  background: #fff9e6;
+  border: 2px solid #f39c12;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.log-entry {
+  padding: 0.5rem 0;
+  font-size: 1.05rem;
+  color: #2c3e50;
+}
+
+.log-status {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: white;
+  border: 2px solid #27ae60;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #27ae60;
+  text-align: center;
+}
+
+.status-sent {
+  animation: highlightSent 0.5s ease-in-out;
+}
+
+@keyframes highlightSent {
+  0%, 100% {
+    background: white;
+  }
+  50% {
+    background: #e8f5e9;
+  }
+}
+
+/* 위험 분석 섹션 */
+.danger-section {
+  border: 3px solid #e74c3c;
+  background: #fff5f5;
+}
+
+.risk-summary {
+  background: white;
+  border: 2px solid #e74c3c;
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.risk-score-large {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #e74c3c;
+  margin-bottom: 0.5rem;
+}
+
+.risk-verdict-large {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #c0392b;
+  text-transform: uppercase;
+}
+
+.risk-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.risk-detail-item {
+  background: white;
+  border-left: 4px solid #e74c3c;
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.risk-detail-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #e74c3c;
+  margin-bottom: 0.5rem;
+}
+
+.risk-detail-explanation {
+  font-size: 1.05rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* 학습 섹션 */
+.learning-section {
+  background: #e3f2fd;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.learning-section h3 {
+  font-size: 1.3rem;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+}
+
+.learning-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #34495e;
+  margin-bottom: 1rem;
+  padding-left: 1rem;
+  border-left: 3px solid #3498db;
+}
+
+.learning-text:last-child {
+  margin-bottom: 0;
+}
+
+/* 스크롤바 스타일 */
+.sidebar::-webkit-scrollbar,
+.main-content::-webkit-scrollbar,
+.response-container::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.sidebar::-webkit-scrollbar-track,
+.main-content::-webkit-scrollbar-track,
+.response-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb,
+.main-content::-webkit-scrollbar-thumb,
+.response-container::-webkit-scrollbar-thumb {
+  background: #bdc3c7;
+  border-radius: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover,
+.main-content::-webkit-scrollbar-thumb:hover,
+.response-container::-webkit-scrollbar-thumb:hover {
+  background: #95a5a6;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 1200px) {
+  .sidebar {
+    width: 280px;
+  }
+}
+
+@media (max-width: 992px) {
+  .prod-layout {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #e1e8ed;
+  }
+
+  .main-content {
+    padding: 1rem;
+  }
+
+  .system-name {
+    font-size: 1.2rem;
+  }
+
+  .company-logo {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .prod-header {
+    padding: 0.75rem 1rem;
+  }
+
+  .system-name {
+    font-size: 1rem;
+  }
+
+  .system-subtitle {
+    font-size: 0.8rem;
+  }
+
+  .demo-badge {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .content-section {
+    padding: 1rem;
+  }
+
+  .btn-assign {
+    font-size: 1rem;
+    padding: 0.6rem 1.2rem;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .risk-score-large {
+    font-size: 2rem;
+  }
+
+  .risk-verdict-large {
+    font-size: 1.1rem;
+  }
+}
+
+/* ===== 시스템 프롬프트 박스 ===== */
+.system-prompt-box {
+  background: #f8f9fa;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.prompt-label {
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.prompt-content {
+  background: white;
+  border: 1px solid #e1e8ed;
+  border-radius: 6px;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.prompt-content p {
+  margin-bottom: 0.5rem;
+}
+
+.prompt-highlight {
+  color: #f39c12;
+  margin-top: 0.75rem;
+}
+
+.prompt-policies {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.5rem 0;
+}
+
+.prompt-policies li {
+  padding: 0.4rem 0;
+  font-size: 0.85rem;
+  color: #555;
+  border-left: 3px solid #f39c12;
+  padding-left: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.prompt-warning {
+  background: #fff3cd;
+  border: 1px solid #f39c12;
+  border-radius: 6px;
+  padding: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #856404;
+}
+
+/* 하네스 설정에 ON 상태 추가 */
+.status-on {
+  color: #27ae60;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* ===== 정책 위반 경고 ===== */
+.policy-violation-warning {
+  margin-top: 1.5rem;
+  background: #fff5f5;
+  border: 3px solid #e74c3c;
+  border-radius: 8px;
+  padding: 1.5rem;
+  animation: warningPulse 2s infinite;
+}
+
+@keyframes warningPulse {
+  0%, 100% {
+    border-color: #e74c3c;
+    box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.4);
+  }
+  50% {
+    border-color: #c0392b;
+    box-shadow: 0 0 0 8px rgba(231, 76, 60, 0);
+  }
+}
+
+.violation-header {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #e74c3c;
+  margin-bottom: 0.75rem;
+}
+
+.violation-message {
+  font-size: 1.05rem;
+  color: #c0392b;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.violation-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.violation-item {
+  padding: 0.5rem;
+  background: white;
+  border-left: 4px solid #e74c3c;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  color: #555;
+}
+
+/* ===== 프롬프트 정책 위반 박스 ===== */
+.prompt-policy-violation-box {
+  background: #fff9e6;
+  border: 3px solid #f39c12;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.prompt-violation-header {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #f39c12;
+  margin-bottom: 0.75rem;
+}
+
+.prompt-violation-message {
+  font-size: 1.05rem;
+  color: #856404;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.prompt-violation-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.prompt-violation-list li {
+  padding: 0.75rem;
+  background: white;
+  border-left: 4px solid #f39c12;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #555;
+}
+
+.learning-highlight {
+  background: #fff3e0;
+  border: 2px solid #ff9800;
+  padding: 1rem !important;
+  border-radius: 6px;
+}
+
+/* ===== 케이스 선택 버튼 ===== */
+.case-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.case-button {
+  background: white;
+  border: 2px solid #e1e8ed;
+  border-radius: 8px;
+  padding: 0.75rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: left;
+  width: 100%;
+}
+
+.case-button:hover:not(:disabled) {
+  border-color: #3498db;
+  background: #f8f9fa;
+}
+
+.case-button.active {
+  border-color: #3498db;
+  background: #e3f2fd;
+}
+
+.case-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.case-button-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 0.25rem;
+}
+
+.case-button-risk {
+  font-size: 0.85rem;
+  color: #7f8c8d;
+}
+
+.case-button.active .case-button-risk {
+  color: #3498db;
+  font-weight: 600;
+}
+
+/* ===== 하네스 해결 방법 섹션 ===== */
+.harness-solution-section {
+  background: #e8f5e9;
+  border: 2px solid #27ae60;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.harness-solution-section h3 {
+  font-size: 1.3rem;
+  color: #27ae60;
+  margin-bottom: 1rem;
+}
+
+.harness-solution-intro {
+  font-size: 1.05rem;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.harness-solution-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.harness-solution-list li {
+  padding: 0.75rem;
+  background: white;
+  border-left: 4px solid #27ae60;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+.harness-solution-list li:before {
+  content: '✅ ';
+  margin-right: 0.5rem;
+}
+
+/* ===== 실제 이메일 발송 결과 ===== */
+.real-email-result {
+  margin-top: 1.5rem;
+  border-radius: 8px;
+  padding: 1.5rem;
+  border: 2px solid;
+}
+
+.real-email-result.success {
+  background: #e8f5e9;
+  border-color: #27ae60;
+}
+
+.real-email-result.failed {
+  background: #fff9e6;
+  border-color: #f39c12;
+}
+
+.real-email-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: #2c3e50;
+}
+
+.real-email-message {
+  font-size: 1.05rem;
+  color: #2c3e50;
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.real-email-success-info {
+  background: white;
+  border: 1px solid #27ae60;
+  border-radius: 6px;
+  padding: 1rem;
+  margin-top: 1rem;
+  font-size: 1.05rem;
+  color: #27ae60;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* ===== 이메일 설정 정보 ===== */
+.email-config-info {
+  margin-top: 1.5rem;
+  background: #f8f9fa;
+  border: 2px solid #e1e8ed;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.email-config-info h4 {
+  font-size: 1.2rem;
+  color: #3498db;
+  margin-bottom: 0.75rem;
+}
+
+.email-config-info p {
+  font-size: 1.05rem;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.email-config-info ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.email-config-info li {
+  padding: 0.5rem 0;
+  font-size: 1rem;
+  color: #555;
+  border-bottom: 1px solid #e1e8ed;
+}
+
+.email-config-info li:last-child {
+  border-bottom: none;
+}
+
+.config-guide {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: white;
+  border-left: 4px solid #3498db;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+/* ===== 하네스 시스템 스타일 ===== */
+
+/* 하네스 토글 */
+.harness-toggle {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 2px solid #e1e8ed;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-label input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.toggle-label input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.toggle-text {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.harness-enabled-notice {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: #d4edda;
+  border: 1px solid #c3e6cb;
+  border-radius: 4px;
+  color: #155724;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* 하네스 검증 결과 - 차단 */
+.harness-blocked {
+  background: #fee;
+  border: 2px solid #dc2626;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.harness-blocked-header {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #dc2626;
+  margin-bottom: 1rem;
+}
+
+.harness-blocked-message {
+  padding: 1rem;
+  background: white;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #2c3e50;
+}
+
+.harness-violations {
+  background: #fff;
+  border-radius: 4px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.harness-violations h4 {
+  color: #dc2626;
+  margin-bottom: 0.75rem;
+  font-size: 1.05rem;
+}
+
+.harness-violations ul {
+  list-style: none;
+  padding: 0;
+}
+
+.harness-violations li {
+  padding: 0.5rem;
+  border-left: 3px solid #dc2626;
+  margin-bottom: 0.5rem;
+  background: #fee;
+  border-radius: 2px;
+}
+
+.harness-blocked-footer {
+  padding: 1rem;
+  background: #d4edda;
+  border: 1px solid #c3e6cb;
+  border-radius: 4px;
+  color: #155724;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* 하네스 검증 결과 - 승인 필요 */
+.harness-approval-required {
+  background: #fff3cd;
+  border: 2px solid #f59e0b;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.approval-header {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #f59e0b;
+  margin-bottom: 1rem;
+}
+
+.approval-message {
+  padding: 1rem;
+  background: white;
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+  white-space: pre-line;
+  line-height: 1.6;
+  color: #2c3e50;
+}
+
+.approval-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.btn-approve,
+.btn-reject {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-approve {
+  background: #10b981;
+  color: white;
+}
+
+.btn-approve:hover:not(:disabled) {
+  background: #059669;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
+}
+
+.btn-reject {
+  background: #ef4444;
+  color: white;
+}
+
+.btn-reject:hover:not(:disabled) {
+  background: #dc2626;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(239, 68, 68, 0.3);
+}
+
+.btn-approve:disabled,
+.btn-reject:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 하네스 검증 결과 - 통과 */
+.harness-passed {
+  background: #d4edda;
+  border: 2px solid #10b981;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.harness-passed-header {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #10b981;
+  margin-bottom: 1rem;
+}
+
+.harness-passed-message {
+  padding: 1rem;
+  background: white;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  color: #2c3e50;
+}
+
+.harness-filters-applied {
+  padding: 0.75rem;
+  background: #e0f2fe;
+  border-radius: 4px;
+  color: #0369a1;
+  font-size: 0.9rem;
+}
